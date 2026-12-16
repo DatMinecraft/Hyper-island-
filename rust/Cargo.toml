@@ -1,0 +1,21 @@
+[package]
+name = "dynamichyper_rust"
+version = "1.0.0"
+edition = "2021"
+description = "120Hz Spring Physics & Dual-Island Anti-Overlap Engine in Rust for POCO M7 Pro 5G (HyperOS)"
+
+[lib]
+name = "dynamichyper_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+jni = "0.21.1"
+log = "0.4.22"
+android_logger = "0.14.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
