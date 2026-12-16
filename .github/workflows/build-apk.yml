@@ -15,6 +15,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
       - name: Build Rust ARM64
         working-directory: rust
         run: |
@@ -34,7 +37,8 @@ jobs:
         working-directory: android
         run: |
           sed -i 's/35/34/g' app/build.gradle.kts
-          gradle assembleDebug
+          sed -i 's/android:foregroundServiceType="specialUse"//g' app/src/main/AndroidManifest.xml
+          gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: DynamicHyper-POCO-M7-Pro-5G-arm64
