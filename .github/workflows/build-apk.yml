@@ -32,7 +32,9 @@ jobs:
           gradle-version: '8.7'
       - name: Build APK
         working-directory: android
-        run: gradle assembleDebug
+        run: |
+          sed -i 's/35/34/g' app/build.gradle.kts
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: DynamicHyper-POCO-M7-Pro-5G-arm64
