@@ -15,8 +15,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Accept SDK Licenses
-        run: yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - name: Build Rust ARM64
         working-directory: rust
         run: |
